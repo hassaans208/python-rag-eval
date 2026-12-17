@@ -1,0 +1,11 @@
+services:
+  eval-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      RAG_API_URL: ${RAG_API_URL:-http://host.docker.internal:8000}
